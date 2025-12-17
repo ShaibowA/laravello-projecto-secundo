@@ -34,7 +34,6 @@
                                        id="name"
                                        class="form-control @error('name') is-invalid @enderror" 
                                        value="{{ old('name') }}"
-                                       placeholder="Jean Dupont"
                                        required>
                                 @error('name')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -48,7 +47,6 @@
                                        id="email"
                                        class="form-control @error('email') is-invalid @enderror" 
                                        value="{{ old('email') }}"
-                                       placeholder="jean.dupont@example.com"
                                        required>
                                 @error('email')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -61,7 +59,6 @@
                                        name="password" 
                                        id="password"
                                        class="form-control @error('password') is-invalid @enderror"
-                                       placeholder="Au moins 6 caractères"
                                        required>
                                 @error('password')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -74,7 +71,6 @@
                                        name="password_confirmation" 
                                        id="password_confirmation"
                                        class="form-control"
-                                       placeholder="Répétez le mot de passe"
                                        required>
                             </div>
 
