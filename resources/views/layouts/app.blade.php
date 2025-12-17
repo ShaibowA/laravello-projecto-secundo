@@ -9,10 +9,14 @@
 
 <body class="container mt-4">
     <nav class="mb-4 d-flex justify-content-between align-items-center">
+        @if(session('user') !== '0')
         <div>
             <a href="{{ route('contacts.index') }}" class="btn btn-primary">Accueil</a>
             <a href="{{ route('contacts.create') }}" class="btn btn-success">Ajouter un contact</a>
         </div>
+        @else
+        <div></div>
+        @endif
         
         <div class="d-flex align-items-center gap-3">
             <span class="text-muted">Connecté : {{ session('user_name') }}</span>
