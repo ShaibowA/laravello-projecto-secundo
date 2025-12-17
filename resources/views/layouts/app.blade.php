@@ -8,23 +8,22 @@
 </head>
 
 <body class="container mt-4">
-    <nav class="mb-4 d-flex justify-content-between align-items-center">
-        <div>
-            <a href="{{ route('contacts.index') }}" class="btn btn-primary">Accueil</a>
-            <a href="{{ route('contacts.create') }}" class="btn btn-success">Ajouter un contact</a>
-        </div>
-        
-        <div>
-            <form method="POST" action="{{ route('logout') }}" style="display:inline;">
-                @csrf
-                <button type="submit" class="btn btn-danger btn-sm">Déconnexion</button>
-            </form>
-        </div>
-    </nav>
-
-    @if(session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
+<nav class="mb-4 d-flex justify-content-between align-items-center">
+    <div>
+        @php
+            $currentUser = App\Models\User::find(session('user_id'));
+            $isAdminPage = request()->routeIs('admin.*');
+        @endphp
+    </div>
+    
+    <div class="d-flex align-items-center gap-3">
+        <span class="text-muted">Connecté : {{ session('user_name') }}</span>
+        <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+            @csrf
+            <button type="submit" class="btn btn-danger btn-sm">Déconnexion</button>
+        </form>
+    </div>
+</nav>
 
     @yield('content')
 </body>

@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
-    // Afficher la page de connexion
     public function showLogin()
     {
         if (session('user_id')) {
@@ -28,24 +27,26 @@ class LoginController extends Controller
             'mot_de_passe.required' => 'Le mot de passe est obligatoire.'
         ]);
 
-        // Chercher l'utilisateur par email OU par nom
         $user = User::where('email', $request->identifiant)
                     ->orWhere('name', $request->identifiant)
                     ->first();
 
-        // Vérifier si l'utilisateur existe et si le mot de passe est correct
         if ($user && Hash::check($request->mot_de_passe, $user->password)) {
             session([
                 'user_id' => $user->id,
                 'user_name' => $user->name
             ]);
-            return redirect()->route('contacts.index')->with('success', 'Connexion réussie !');
+            
+            if ($user->is_admin) {
+                return redirect()->route('admin.users');
+            }
+            
+            return redirect()->route('contacts.index');
         }
 
         return back()->withErrors(['error' => 'Identifiant ou mot de passe incorrect.'])->withInput();
     }
 
-    // Afficher la page d'inscription
     public function showRegister()
     {
         if (session('user_id')) {
@@ -72,14 +73,12 @@ class LoginController extends Controller
             'password.confirmed' => 'Les mots de passe ne correspondent pas.'
         ]);
 
-        // Créer l'utilisateur
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password)
         ]);
 
-        // Connecter automatiquement l'utilisateur
         session([
             'user_id' => $user->id,
             'user_name' => $user->name
@@ -88,10 +87,9 @@ class LoginController extends Controller
         return redirect()->route('contacts.index')->with('success', 'Compte créé avec succès !');
     }
 
-    // Déconnexion
     public function logout()
     {
         session()->flush();
-        return redirect()->route('login')->with('success', 'Déconnexion réussie.');
+        return redirect()->route('login');
     }
 }
